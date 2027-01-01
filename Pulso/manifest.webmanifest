@@ -1,0 +1,3 @@
+{"name":"Pulso","short_name":"Pulso","lang":"pt-PT","start_url":"./index.html","scope":"./","display":"standalone","background_color":"#ffffff","theme_color":"#2f62c9",
+"icons":[{"src":"icone.svg","sizes":"any","type":"image/svg+xml","purpose":"any"},{"src":"icone.svg","sizes":"any","type":"image/svg+xml","purpose":"maskable"}],
+"share_target":{"action":"./index.html","method":"GET","params":{"title":"titulo","text":"texto","url":"guardar"}}}
