@@ -27,7 +27,7 @@ svg.i{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.7;stro
 .nav a span.n{margin-left:auto;font-size:12px;color:var(--t3);font-variant-numeric:tabular-nums}.nav a .tx{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.nav a:hover{background:var(--bg3)}.nav a.on{background:var(--bg3);color:var(--t1);font-weight:550}
 .nav a.sub{padding-left:36px;min-height:28px;padding-block:4px}.nav .gr{margin-top:12px;font-size:12px;color:var(--t3);min-height:24px}.nav .gr button{margin-left:auto}
 .pe{border-top:1px solid var(--linha);padding:8px;display:flex;align-items:center;gap:4px}.pe .est{flex:1;font-size:12px;color:var(--t3);padding-left:8px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.ib{display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:7px;color:var(--t2);flex:none}.ib:hover{background:var(--bg3);color:var(--t1)}.ib.on{color:var(--ac);background:var(--acbg)}.ib:disabled{opacity:.35}
+.ib{display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:7px;color:var(--t2);flex:none}.ib:hover{background:var(--bg3);color:var(--t1)}.ib.on{color:var(--ac);background:var(--acbg)}.ib:disabled{opacity:.35}.ib[hidden]{display:none}.ib.espera{animation:espera 1s ease-in-out infinite alternate}@keyframes espera{to{opacity:.3}}
 .b{display:inline-flex;align-items:center;justify-content:center;gap:7px;border:1px solid var(--linha);border-radius:7px;padding:7px 13px;background:var(--bg);font-weight:500}.b:hover{background:var(--bg3)}.b.p{background:var(--ac);border-color:var(--ac);color:var(--bg)}.b.p:hover{filter:brightness(1.08)}.b.v{color:var(--verm)}.b:disabled{opacity:.5}
 .meio{display:flex;flex-direction:column;min-width:0;min-height:0;position:relative}
 .cab{display:flex;align-items:center;gap:4px;padding:0 14px;height:52px;border-bottom:1px solid var(--linha);flex:none}.cab h1{font-size:15px;margin:0 12px 0 0;font-weight:620;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -62,7 +62,7 @@ kbd{background:var(--bg3);border-radius:4px;padding:1px 6px;font:12px var(--ui)}
 @media(max-width:760px){.app,.app.sem-painel{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr) auto}.lado{position:fixed;inset:0 auto 0 0;width:min(290px,84vw);z-index:40;transform:translateX(-105%);transition:transform .18s;visibility:hidden}.app.menu-on .lado{transform:none;visibility:visible}.app.menu-on .veu{display:block;position:fixed;inset:0;z-index:39;background:#0006}
 .tele{display:flex}.nav a{min-height:42px}.nav a.sub{min-height:38px}.ib{width:42px;height:42px}.cab{padding:0 6px}.cab h1{margin:0 8px 0 4px}.cab:has(.tabs) h1{display:none}.tabs{gap:15px}.filtros{padding:5px 12px}.linha{grid-template-columns:minmax(0,1fr) 72px;padding:13px 14px}.linha .capa{order:2;width:72px;height:72px}.linha p{white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}.linha.sel{box-shadow:none;background:var(--bg)}
 .rodape{display:grid;grid-template-columns:repeat(5,1fr);border-top:1px solid var(--linha);background:var(--bg2);padding-bottom:env(safe-area-inset-bottom)}.rodape a{display:grid;justify-items:center;gap:2px;padding:8px 0 7px;font-size:11px;color:var(--t3);text-decoration:none}.rodape a.on{color:var(--ac)}
-.leitor{position:fixed;z-index:15}.so-pc{display:none!important}.lbaixo{display:flex;justify-content:space-around;border-top:1px solid var(--linha);padding:3px 3px calc(3px + env(safe-area-inset-bottom));background:var(--bg2)}.art{padding:24px 20px 90px}.painel{top:auto;left:0;width:auto;height:76dvh;border-radius:14px 14px 0 0;border-left:0}.pop.on{left:12px!important;right:12px;bottom:72px;top:auto!important;justify-content:space-around}input,select,textarea{font-size:16px}.pag{padding:20px 16px 70px}.aviso{bottom:80px;width:max-content}.tabs a{font-size:14px}}
+.leitor{position:fixed;z-index:15}.leitor .cab{gap:0;justify-content:space-between}.leitor .cab .ib{width:38px}.leitor .cab .esp{display:none}.so-pc{display:none!important}.lbaixo{display:flex;justify-content:space-around;border-top:1px solid var(--linha);padding:3px 3px calc(3px + env(safe-area-inset-bottom));background:var(--bg2)}.art{padding:24px 20px 90px}.painel{top:auto;left:0;width:auto;height:76dvh;border-radius:14px 14px 0 0;border-left:0}.pop.on{left:12px!important;right:12px;bottom:72px;top:auto!important;justify-content:space-around}input,select,textarea{font-size:16px}.pag{padding:20px 16px 70px}.aviso{bottom:80px;width:max-content}.tabs a{font-size:14px}}
 @media(min-width:761px){.rodape{display:none}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
@@ -3076,7 +3076,7 @@ const nf = n => Number(n || 0).toLocaleString('pt-PT'), plural = (n, a, b) => nf
 const tagsDe = d => String(d.tags || '').split(',').map(x => x.trim()).filter(Boolean);
 const juntarTags = l => [...new Set(l.map(x => x.replace(/,/g, ' ').trim()).filter(Boolean))].join(', ');
 const espera = (f, ms) => { let t; return (...a) => { clearTimeout(t); t = setTimeout(() => f(...a), ms); }; };
-const IC = { inicio: 'M4 11l8-7 8 7v9h-5v-6H9v6H4z', bib: 'M5 4h4v16H5zM9 4h4v16H9zM14 5l4-1 3 15-4 1z', feed: 'M5 19h.01M5 12a7 7 0 017 7M5 5a14 14 0 0114 14', dest: 'M9 15l-3 5H3l3-4zM8 13l8-9 4 4-9 8zM14 20h7', rev: 'M4 12a8 8 0 0114-5l2 2M20 4v5h-5M20 12a8 8 0 01-14 5l-2-2M4 20v-5h5', lupa: 'M11 4a7 7 0 100 14 7 7 0 000-14zM16 16l5 5', tag: 'M4 4h8l8 8-8 8-8-8zM8 8h.01', vista: 'M4 5h16l-6 8v6l-4-2v-4z', mais: 'M12 5v14M5 12h14', def: 'M4 7h10M18 7h2M4 17h2M10 17h10M14 7a2 2 0 104 0 2 2 0 00-4 0M6 17a2 2 0 104 0 2 2 0 00-4 0', arq: 'M4 5h16v4H4zM6 9v10h12V9M10 13h4', depois: 'M12 4a8 8 0 100 16 8 8 0 000-16zM12 8v4l3 2', inbox: 'M4 13l3-8h10l3 8v6H4zM4 13h5l1 2h4l1-2h5', estrela: 'M12 4l2.5 5.2 5.5.8-4 4 1 5.6-5-2.7-5 2.7 1-5.6-4-4 5.500-.8z', lixo: 'M5 7h14M10 7V4h4v3M7 7l1 13h8l1-13', ext: 'M14 4h6v6M20 4l-9 9M18 14v6H4V6h6', voltar: 'M19 12H5M11 6l-6 6 6 6', cima: 'M6 15l6-6 6 6', baixo: 'M6 9l6 6 6-6', menu: 'M4 7h16M4 12h16M4 17h16', som: 'M5 9v6h4l5 4V5L9 9zM17 9a4 4 0 010 6', letra: 'M3 18l5-12 5 12M5 14h6M15 18v-7M15 14a3 3 0 106 0 3 3 0 00-6 0M21 11v7', painel: 'M4 5h16v14H4zM15 5v14', nota: 'M5 4h14v11l-5 5H5zM14 20v-5h5M8 9h8M8 13h4', copiar: 'M9 9h11v11H9zM5 15H4V4h11v1', olho: 'M2 12c4-7 16-7 20 0-4 7-16 7-20 0zM9 12a3 3 0 106 0 3 3 0 00-6 0', x: 'M6 6l12 12M18 6L6 18', pausa: 'M8 5v14M16 5v14', ponto: 'M5 12h.01M12 12h.01M19 12h.01', atual: 'M20 11a8 8 0 10-2 6M20 4v7h-7' };
+const IC = { trad: 'M5 8l6 6M4 14l6-6 2-3M2 5h12M7 2h1M22 22l-5-10-5 10M14 18h6', inicio: 'M4 11l8-7 8 7v9h-5v-6H9v6H4z', bib: 'M5 4h4v16H5zM9 4h4v16H9zM14 5l4-1 3 15-4 1z', feed: 'M5 19h.01M5 12a7 7 0 017 7M5 5a14 14 0 0114 14', dest: 'M9 15l-3 5H3l3-4zM8 13l8-9 4 4-9 8zM14 20h7', rev: 'M4 12a8 8 0 0114-5l2 2M20 4v5h-5M20 12a8 8 0 01-14 5l-2-2M4 20v-5h5', lupa: 'M11 4a7 7 0 100 14 7 7 0 000-14zM16 16l5 5', tag: 'M4 4h8l8 8-8 8-8-8zM8 8h.01', vista: 'M4 5h16l-6 8v6l-4-2v-4z', mais: 'M12 5v14M5 12h14', def: 'M4 7h10M18 7h2M4 17h2M10 17h10M14 7a2 2 0 104 0 2 2 0 00-4 0M6 17a2 2 0 104 0 2 2 0 00-4 0', arq: 'M4 5h16v4H4zM6 9v10h12V9M10 13h4', depois: 'M12 4a8 8 0 100 16 8 8 0 000-16zM12 8v4l3 2', inbox: 'M4 13l3-8h10l3 8v6H4zM4 13h5l1 2h4l1-2h5', estrela: 'M12 4l2.5 5.2 5.5.8-4 4 1 5.6-5-2.7-5 2.7 1-5.6-4-4 5.500-.8z', lixo: 'M5 7h14M10 7V4h4v3M7 7l1 13h8l1-13', ext: 'M14 4h6v6M20 4l-9 9M18 14v6H4V6h6', voltar: 'M19 12H5M11 6l-6 6 6 6', cima: 'M6 15l6-6 6 6', baixo: 'M6 9l6 6 6-6', menu: 'M4 7h16M4 12h16M4 17h16', som: 'M5 9v6h4l5 4V5L9 9zM17 9a4 4 0 010 6', letra: 'M3 18l5-12 5 12M5 14h6M15 18v-7M15 14a3 3 0 106 0 3 3 0 00-6 0M21 11v7', painel: 'M4 5h16v14H4zM15 5v14', nota: 'M5 4h14v11l-5 5H5zM14 20v-5h5M8 9h8M8 13h4', copiar: 'M9 9h11v11H9zM5 15H4V4h11v1', olho: 'M2 12c4-7 16-7 20 0-4 7-16 7-20 0zM9 12a3 3 0 106 0 3 3 0 00-6 0', x: 'M6 6l12 12M18 6L6 18', pausa: 'M8 5v14M16 5v14', ponto: 'M5 12h.01M12 12h.01M19 12h.01', atual: 'M20 11a8 8 0 10-2 6M20 4v7h-7' };
 const ic = n => `<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="${IC[n]}"/></svg>`;
 const ib = (a, i, t, x = '') => `<button class="ib" data-a="${a}" title="${esc(t)}" aria-label="${esc(t)}" ${x}>${ic(i)}</button>`;
 const LOCAIS = { inbox: 'Caixa de entrada', later: 'Ler mais tarde', shortlist: 'Prioritários', archive: 'Arquivo' };
@@ -3552,6 +3552,63 @@ function pintarPainel() {
 }
 const gravarNota = espera((id, v) => gravar('docs', [{ id, nota: v }]), 500);
 
+/* Tradução para português de Portugal: troca o texto e mantém imagens, ligações e sublinhados. */
+const PALAVRAS = Object.entries({ pt: 'não uma são com em do da dos das ao os pela mais também', en: 'the and of is to with in that for', es: 'el los las una con en y del por más también', fr: 'le les des une et est dans que pour pas', it: 'il gli della che una per con non sono di', de: 'der die und das ist nicht mit ein den', ca: 'els amb i una dels per les és' }).map(([l, p]) => [l, new Set(p.split(' '))]);
+function linguaDe(t) { const ps = t.toLowerCase().slice(0, 20000).match(/\p{L}+/gu) || [], n = PALAVRAS.map(([l, s]) => [l, ps.filter(p => s.has(p)).length]).sort((a, b) => b[1] - a[1])[0]; return n[1] > 2 ? n[0] : ''; }
+const BLT = 'p,div,h1,h2,h3,h4,h5,h6,ul,ol,li,blockquote,figure,figcaption,table,caption,thead,tbody,tfoot,tr,td,th,dl,dt,dd,pre,hr';
+const trad = { on: false, vez: 0, base: null, rec: null };
+/* Blocos com texto que não contêm outros blocos. */
+function folhas(raiz) {
+  const out = [], temBloco = n => n.nodeType === 1 && (n.matches(BLT) || n.querySelector(BLT));
+  (function anda(e) {
+    if (e.matches('pre,.ac,.lin')) return; if (![...e.children].some(temBloco)) return out.push(e);
+    let s = null; [...e.childNodes].forEach(n => { if (temBloco(n)) { s = null; anda(n); } else if (s) s.append(n); else if (n.textContent.trim()) { s = document.createElement('span'); n.before(s); s.append(n); out.push(s); } });
+  })(raiz);
+  return out.filter(e => /\p{L}{2}/u.test(e.textContent));
+}
+/* Cada elemento segue só com um número; ao voltar, usa-se o elemento original. Nada do HTML recebido entra na página. */
+function embalar(e) {
+  const els = [], f = n => [...n.childNodes].map(c => { if (c.nodeType === 3) return esc(c.data.replace(/\s+/g, ' ')); if (c.nodeType !== 1) return ''; const k = els.push(c) - 1, t = c.tagName; return t === 'BR' || t === 'IMG' ? `<img id="${k}">` : `<span id="${k}"${t === 'CODE' ? ' class="notranslate" translate="no"' : ''}>${f(c)}</span>`; }).join('');
+  return { e, els, src: f(e).trim() };
+}
+function desembalar(p, els) {
+  const usados = new Set(), f = (de, para) => { de.childNodes.forEach(n => { if (n.nodeType === 3) return para.append(n.data); if (n.nodeType !== 1) return; const o = n.id !== '' && els[n.id]; if (!o) return f(n, para); usados.add(o); const c = o.cloneNode(false); para.append(c); f(n, c); }); return para; }, r = f(p, document.createDocumentFragment());
+  els.forEach(o => { if (o.tagName === 'IMG' && !usados.has(o)) r.append(o.cloneNode(false)); }); return r;
+}
+/* Termos brasileiros que o tradutor ainda deixa passar. */
+const ACERTOS = [[/caf[ée] da manhã/gi, 'pequeno-almoço'], [/ônibus/gi, 'autocarro'], [/\bcelulares\b(?= (?:e|com|dos|da|para|inteligentes))/gi, 'telemóveis'], [/\bbanheiro\b/gi, 'casa de banho'], [/\bpedágio/gi, 'portagem'], [/\baeromoça/gi, 'hospedeira']];
+const acertar = h => ACERTOS.reduce((s, [r, p]) => s.replace(r, m => m[0] === m[0].toUpperCase() && m[0] !== m[0].toLowerCase() ? p[0].toUpperCase() + p.slice(1) : p), h).replace(/(<\/span>)\s+(?=(?:<span[^>]*>)*[,.;:!?)\]])/g, '$1').replace(/\s+((?:<span[^>]*>)+)(?=[,.;:)\]])/g, '$1');
+const lerHtml = h => new DOMParser().parseFromString(h, 'text/html').body;
+async function pedirTraducao(h) {
+  let r; if (LOCAL) { const x = await fetch('/traduzir', { method: 'POST', headers: { 'X-Pulso': '1' }, body: JSON.stringify([h]) }); if (!x.ok) throw new Error('Fecha e abre de novo o Pulso.'); r = await x.json(); if (r.erro) throw new Error(r.erro); }
+  else if (cfg.api) r = await api('traduzir', { textos: [h] }); else throw new Error('Liga primeiro o Notion nas Definições.');
+  return r.textos[0];
+}
+function indiceLeitor() { const hs = $$('#artigo h2,#artigo h3').filter(h => !h.closest('.vazio')); $('#indice').innerHTML = hs.length > 1 ? hs.slice(0, 40).map((h, k) => `<a data-a="titulo" data-k="${k}">${esc(h.textContent)}</a>`).join('') : ''; }
+function botaoTraduzir(espera) { const b = $('#leitor [data-a=traduzir]'); if (!b) return; const t = trad.on ? 'Ver o texto original (P)' : 'Traduzir para português (P)'; b.classList.toggle('on', trad.on); b.classList.toggle('espera', !!espera); b.title = t; b.setAttribute('aria-label', t); b.setAttribute('aria-pressed', trad.on); }
+/* Repõe o texto original com os sublinhados. */
+function reporOriginal(d) {
+  const A = $('#artigo'); $('.art header h1').textContent = d.titulo;
+  if (trad.base) { A.replaceChildren(...trad.base.cloneNode(true).childNodes); destaquesDe(d.id).forEach(h => Ancora.pintar(A, h)); } else pintarTrechos(d);
+}
+async function traduzirLeitor(d) {
+  const vez = ++trad.vez, A = $('#artigo'), rec = trad.rec, m = rec.m, vivo = () => vez === trad.vez && trad.on && A.isConnected; trad.on = true;
+  const l = [$('.art header h1'), ...folhas(A)].map(embalar).filter(x => x.src), falta = [], por = (x, p) => x.e.replaceChildren(desembalar(p, x.els));
+  for (const x of l) if (Object.hasOwn(m, x.src)) por(x, lerHtml(m[x.src])); else falta.push(x);
+  const fim = () => { const w = document.createTreeWalker(A, 4), ts = []; while (w.nextNode()) ts.push(w.currentNode); ts.forEach((n, i) => { const e = ts[i - 1]?.parentElement.closest('mark[data-h]'); if (n.data.trim() || !e || n.parentElement.closest('mark') || ts[i + 1]?.parentElement.closest('mark[data-h]')?.dataset.h !== e.dataset.h || e.closest(BLT) !== n.parentElement.closest(BLT)) return; const k = e.cloneNode(false); n.before(k); k.append(n); }); const ja = new Set($$('mark[data-h]', A).map(e => e.dataset.h)); if (!$('.trechos', A)) destaquesDe(d.id).forEach(h => ja.has(h.id) || Ancora.pintar(A, h)); indiceLeitor(); botaoTraduzir(); };
+  if (!falta.length) fim(); else {
+    botaoTraduzir(true); const lotes = []; let tam = 1e9; for (const x of falta) { if (tam + x.src.length > 4000) { lotes.push([]); tam = 0; } lotes.at(-1).push(x); tam += x.src.length; }
+    const um = async g => { const b = lerHtml(acertar(await pedirTraducao(g.map((x, i) => `<div id="b${i}">${x.src}</div>`).join('')))); for (const [i, x] of g.entries()) { const p = $('#b' + i, b); const n = x.e.textContent.trim().length; if (!p || p.textContent.trim().length < (n > 120 ? n * .45 : 1)) { if (g.length > 1) await um([x]); else if (n > 120) throw new Error('o tradutor devolveu o texto incompleto.'); continue; } m[x.src] = p.innerHTML; if (vivo()) por(x, p); } };
+    try { await Promise.all(Array.from({ length: 3 }, async () => { for (let g; vivo() && (g = lotes.shift());) await um(g); })); if (vivo()) fim(); }
+    catch (e) { if (vivo()) { trad.vez++; trad.on = rec.on = false; reporOriginal(d); indiceLeitor(); botaoTraduzir(); aviso('Não foi possível traduzir: ' + e.message); } }
+  }
+  if (vez === trad.vez) rec.on = true; await DB.por('conteudos', [{ id: 'tr:' + d.id, on: rec.on, m }]);
+}
+async function alternarTraducao(d) {
+  if (!trad.rec) return; pararVoz(); fecharPop(); const c = $('#lcorpo'), p = c.scrollTop / Math.max(1, c.scrollHeight);
+  if (trad.on) { trad.vez++; trad.on = false; reporOriginal(d); indiceLeitor(); botaoTraduzir(); trad.rec.on = false; DB.por('conteudos', [{ id: 'tr:' + d.id, on: false, m: trad.rec.m }]); c.scrollTop = p * c.scrollHeight; } else await traduzirLeitor(d);
+}
+
 /* ================= Leitor ================= */
 let pedido = 0; const completos = new Set(), porData = (a, b) => a.criado < b.criado ? -1 : 1;
 /* Sublinhado noutro site (x…) ou sem texto neste dispositivo: mostra só os trechos e as notas. */
@@ -3560,10 +3617,10 @@ function pintarTrechos(d) { $('#artigo').innerHTML = `<div class="trechos">${des
 async function abrirLeitor(id) {
   const L = $('#leitor'), d = S.docs.get(id), meu = ++pedido; if (!$('#vista').innerHTML) { $('#vista').innerHTML = cab('Pulso'); }
   if (!d || d.apagado) { aviso('Documento não encontrado'); return ir('#/biblioteca/inbox'); }
-  S.ativo = id; pararVoz(); $('#app').classList.toggle('sem-painel', !pref.painel && innerWidth > 1100); L.classList.add('on'); document.title = d.titulo + ' · Pulso'; pintarNav();
+  S.ativo = id; pararVoz(); trad.vez++; trad.on = false; trad.base = trad.rec = null; $('#app').classList.toggle('sem-painel', !pref.painel && innerWidth > 1100); L.classList.add('on'); document.title = d.titulo + ' · Pulso'; pintarNav();
   const i = S.lista.findIndex(x => x.id === id); if (i >= 0) S.sel = i;
   const mv = ['inbox', 'later', 'shortlist', 'archive'].map(k => ib(k, { inbox: 'inbox', later: 'depois', shortlist: 'estrela', archive: 'arq' }[k], LOCAIS[k], d.local === k ? 'aria-pressed="true"' : '').replace('"ib"', d.local === k ? '"ib on"' : '"ib"')).join('');
-  L.innerHTML = `<header class="cab">${ib('fechar', 'voltar', 'Voltar (Esc)')}${ib('ant', 'cima', 'Anterior (K)', i > 0 ? '' : 'disabled')}${ib('seg', 'baixo', 'Seguinte (J)', i >= 0 && i < S.lista.length - 1 ? '' : 'disabled')}<span class="esp"></span><span class="so-pc" style="display:flex">${mv}${ib('etiquetar', 'tag', 'Etiquetas (T)')}</span>${ib('ouvir', 'som', 'Ouvir')}${ib('letra', 'letra', 'Aparência do texto')}${ib('original', 'ext', 'Abrir original (O)')}${ib('mais', 'ponto', 'Mais opções')}${ib('painel', 'painel', 'Informação e caderno (])')}<div class="barra" id="barra"></div></header>
+  L.innerHTML = `<header class="cab">${ib('fechar', 'voltar', 'Voltar (Esc)')}${ib('ant', 'cima', 'Anterior (K)', i > 0 ? '' : 'disabled')}${ib('seg', 'baixo', 'Seguinte (J)', i >= 0 && i < S.lista.length - 1 ? '' : 'disabled')}<span class="esp"></span><span class="so-pc" style="display:flex">${mv}${ib('etiquetar', 'tag', 'Etiquetas (T)')}</span>${ib('traduzir', 'trad', 'Traduzir para português (P)', 'hidden')}${ib('ouvir', 'som', 'Ouvir')}${ib('letra', 'letra', 'Aparência do texto')}${ib('original', 'ext', 'Abrir original (O)')}${ib('mais', 'ponto', 'Mais opções')}${ib('painel', 'painel', 'Informação e caderno (])')}<div class="barra" id="barra"></div></header>
   <div class="lcorpo" id="lcorpo" tabindex="-1"><nav class="indice" id="indice" aria-label="Índice"></nav><article class="art"><header><div class="meta">${seguro(d.url) ? `<a href="${esc(d.url)}" target="_blank" rel="noopener noreferrer">${esc(d.fonte)}</a>` : esc(d.fonte)}</div><h1>${esc(d.titulo)}</h1><div class="meta">${d.autor ? `<span>${esc(d.autor)}</span>` : ''}<span>${new Date(d.publicado || d.guardado).toLocaleDateString('pt-PT', { day: 'numeric', month: 'long', year: 'numeric' })}</span>${d.palavras ? `<span>${Math.max(1, Math.round(d.palavras / 230))} min de leitura</span>` : ''}</div></header><div id="artigo"><p style="color:var(--t3)">A abrir…</p></div></article></div>
   <div class="lbaixo">${mv}${ib('etiquetar', 'tag', 'Etiquetas')}</div>`;
   pintarPainel(); if (!d.visto) gravar('docs', [{ id, visto: 1 }]); $('#lcorpo').focus({ preventScroll: true });
@@ -3578,8 +3635,9 @@ async function abrirLeitor(id) {
     if (meu !== pedido) return;
     A.innerHTML = `${d.resumo ? `<p>${esc(d.resumo)}</p>` : ''}<div class="vazio" style="font-family:var(--ui);font-size:14px;padding:24px 0;margin:0;text-align:left"><h2>${navigator.onLine ? 'O texto completo não está disponível aqui' : 'Este artigo ainda não foi descarregado'}</h2><p>${esc(e.message)} ${d.tipo !== 'pdf' ? 'Abre o original e sublinha lá com a extensão do Firefox: os trechos aparecem aqui.' : ''}</p>${seguro(d.url) ? `<a class="b p" style="text-decoration:none" href="${esc(d.url)}" target="_blank" rel="noopener noreferrer">Abrir original</a>` : ''}<button class="b" data-a="recarregar">Tentar de novo</button></div>`;
   }
-  if (!$('.trechos', A)) destaquesDe(id).forEach(h => Ancora.pintar(A, h)); pintarPainel();
-  const hs = $$('h2,h3', A).filter(h => !h.closest('.vazio')); $('#indice').innerHTML = hs.length > 1 ? hs.slice(0, 40).map((h, k) => `<a data-a="titulo" data-k="${k}">${esc(h.textContent)}</a>`).join('') : '';
+  const tre = $('.trechos', A); if (!tre) { if (ok) trad.base = A.cloneNode(true); destaquesDe(id).forEach(h => Ancora.pintar(A, h)); } pintarPainel(); indiceLeitor();
+  const txt = d.titulo + ' ' + (tre ? $$('blockquote', A).map(e => e.textContent).join(' ') : A.textContent);
+  if ((ok || tre) && txt.length > 40 && linguaDe(txt) !== 'pt') { const r = await DB.ler('conteudos', 'tr:' + id); if (meu !== pedido) return; trad.rec = r || { on: false, m: {} }; $('#leitor [data-a=traduzir]').hidden = false; if (trad.rec.on) traduzirLeitor(d); }
   const c = $('#lcorpo'), alvo = R().q.get('h'), max = () => c.scrollHeight - c.clientHeight; let pronto = false;
   if (alvo) verDestaque(alvo); else if (d.progresso > .02 && d.progresso < .97) c.scrollTop = d.progresso * max();
   setTimeout(() => pronto = true, 400);
@@ -3588,7 +3646,7 @@ async function abrirLeitor(id) {
   c.onscroll();
 }
 function fecharLeitor() { pedido++; pararVoz(); $('#leitor').classList.remove('on'); $('#leitor').innerHTML = ''; document.title = 'Pulso'; }
-function verDestaque(id) { if ($('#artigo .trechos')) { const c = $(`#artigo [data-h="${CSS.escape(id)}"]`); if (c) c.scrollIntoView({ block: 'center' }); return; } const m = $(`mark[data-h="${CSS.escape(id)}"]`); if (m) { m.scrollIntoView({ block: 'center' }); $('#app').classList.remove('painel-on'); } else aviso('Este destaque não foi encontrado no texto atual'); }
+function verDestaque(id) { if ($('#artigo .trechos')) { const c = $(`#artigo [data-h="${CSS.escape(id)}"]`); if (c) c.scrollIntoView({ block: 'center' }); return; } const m = $(`mark[data-h="${CSS.escape(id)}"]`); if (m) { m.scrollIntoView({ block: 'center' }); $('#app').classList.remove('painel-on'); } else if (trad.rec && !trad.on && Object.keys(trad.rec.m).length) traduzirLeitor(S.docs.get(S.ativo)).then(() => { const x = $(`mark[data-h="${CSS.escape(id)}"]`); x ? x.scrollIntoView({ block: 'center' }) : aviso('Este destaque não foi encontrado no texto atual'); }); else aviso('Este destaque não foi encontrado no texto atual'); }
 const voltar = () => { const v = S.volta || '#/biblioteca/inbox'; ir(v); };
 function passo(n) {
   const k = S.sel + n; if (k < 0 || k >= S.lista.length) return;
@@ -3615,7 +3673,7 @@ async function sublinhar(comNota, cor = 'amarelo') {
 const CORES = { amarelo: '#ffe589', azul: '#bcd8ff', verde: '#bfe8c2', rosa: '#ffc9d6' };
 function editarDestaque(id) {
   const h = S.destaques.get(id); if (!h) return; let cor = h.cor || 'amarelo';
-  const redes = () => { const A = $('#artigo'); if (A && leitorAberto() && $('.trechos', A)) { pintarTrechos(S.docs.get(h.doc)); pintarPainel(); } else if (A && leitorAberto()) { Ancora.despintar(A, id); if (!h.apagado) Ancora.pintar(A, h); pintarPainel(); } else desenhar(true); };
+  const redes = () => { const A = $('#artigo'); if (A && leitorAberto() && trad.on) { const dd = S.docs.get(h.doc), c = $('#lcorpo'), y = c.scrollTop; reporOriginal(dd); traduzirLeitor(dd); c.scrollTop = y; pintarPainel(); } else if (A && leitorAberto() && $('.trechos', A)) { pintarTrechos(S.docs.get(h.doc)); pintarPainel(); } else if (A && leitorAberto()) { Ancora.despintar(A, id); if (!h.apagado) Ancora.pintar(A, h); pintarPainel(); } else desenhar(true); };
   dialogo('Destaque', `<div class="dest" data-cor="${esc(cor)}"><blockquote style="max-height:130px;overflow:auto">${esc(h.texto)}</blockquote></div><label>Nota<textarea name="nota" autofocus>${esc(h.nota)}</textarea></label>${campoTags(h.tags)}<div class="cores">${Object.keys(CORES).map(c => `<button type="button" data-cor="${c}" aria-label="${c}" style="background:${CORES[c]}" class="${c === cor ? 'on' : ''}"></button>`).join('')}</div>`, 'Guardar',
     async f => { await gravar('destaques', [{ id, nota: f.nota.trim(), tags: juntarTags(f.tags.split(',')), cor }]); redes(); }, { extra: 'Eliminar', fn: async () => { await gravar('destaques', [{ id, apagado: 1 }]); redes(); aviso('Destaque eliminado', 'Anular', async () => { await gravar('destaques', [{ id, apagado: 0 }]); redes(); }); } });
   $$('.cores button').forEach(b => b.onclick = () => { cor = b.dataset.cor; $$('.cores button').forEach(x => x.classList.toggle('on', x === b)); });
@@ -3672,7 +3730,7 @@ const A = {
   exportarJson: () => descarregar('pulso-copia.json', JSON.stringify(Object.fromEntries(TAB.map(t => [t, vivos(t)]))), 'application/json'),
   inbox: d => moverAtivo(d, 'inbox'), later: d => moverAtivo(d, 'later'), shortlist: d => moverAtivo(d, 'shortlist'), archive: d => moverAtivo(d, 'archive'), etiquetar: dlgTags,
   apagar: async d => { await apagarDoc(d); leitorAberto() ? voltar() : desenhar(true); }, original: d => seguro(d.url) ? abrirFora(d.url) : aviso('Sem endereço original'),
-  fechar: voltar, ant: () => passo(-1), seg: () => passo(1), ouvir, letra: () => dialogo('Aparência do texto', formLetra() + `<label>Velocidade da voz<input type="range" data-p="voz" min="0.6" max="2" step="0.1" value="${pref.voz}"></label>`),
+  fechar: voltar, ant: () => passo(-1), seg: () => passo(1), traduzir: alternarTraducao, ouvir, letra: () => dialogo('Aparência do texto', formLetra() + `<label>Velocidade da voz<input type="range" data-p="voz" min="0.6" max="2" step="0.1" value="${pref.voz}"></label>`),
   painel: () => { if (innerWidth <= 1100) return $('#app').classList.toggle('painel-on'); pref.painel = !pref.painel; gravarPref(); $('#app').classList.toggle('sem-painel', !pref.painel); },
   mais: d => { const g = dialogo('Opções', `<div style="display:grid;gap:8px">${[['recarregar', 'Voltar a descarregar o texto'], ['porVer', d.visto ? 'Marcar como por ver' : 'Marcar como visto'], ['editarDoc', 'Editar dados'], ['copiarUrl', 'Copiar ligação'], ['copiarCaderno', 'Copiar destaques em Markdown'], ['apagar', 'Eliminar documento']].map(([a, t]) => `<button type="button" class="b" data-a="${a}">${t}</button>`).join('')}</div>`); $$('[data-a]', g).forEach(b => b.addEventListener('click', () => g.close())); },
   recarregar: async d => { aviso('A descarregar…'); try { await conteudoDe(d, true); } catch (e) { aviso(e.message); } if (S.ativo === d.id && leitorAberto()) abrirLeitor(d.id); },
@@ -3734,7 +3792,7 @@ document.addEventListener('keydown', e => {
   if (k === '/') return usa(() => ir('#/procurar')); if (k === 'a') return usa(A.adicionar); if (k === 'r') return usa(atualizarFeeds); if (k === ']') return usa(A.painel);
   if (k === 'Escape') { if ($('#app').matches('.menu-on,.painel-on')) return A.fecharPaineis(); if (sele) { getSelection().removeAllRanges(); return fecharPop(); } if (ler) voltar(); return; }
   if (!d) return; const m = { i: 'inbox', l: 'later', s: 'shortlist', e: 'archive', t: 'etiquetar', m: 'porVer', o: 'original', Delete: 'apagar' }[k];
-  if (k === 'Enter' && !ler && !e.target.closest('a,button')) return usa(() => ir('#/ler/' + encodeURIComponent(d.id))); if (k === 'h' && sele) return usa(() => sublinhar());
+  if (k === 'Enter' && !ler && !e.target.closest('a,button')) return usa(() => ir('#/ler/' + encodeURIComponent(d.id))); if (k === 'h' && sele) return usa(() => sublinhar()); if (k === 'p' && ler && trad.rec) return usa(() => alternarTraducao(d));
   if (k === 'n') return usa(() => { if (sele) return sublinhar(true); S.aba = 'caderno'; if (innerWidth > 1100 && !pref.painel) A.painel(); else if (innerWidth <= 1100) $('#app').classList.add('painel-on'); pintarPainel(); $('#notaDoc')?.focus(); }); if (m) usa(() => A[m](d));
 });
 /* Deslizar na lista (telemóvel): direita arquiva, esquerda guarda para mais tarde */
